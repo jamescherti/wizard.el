@@ -158,7 +158,8 @@ Add the following to your Emacs configuration. When the [kirigami](https://githu
 When the `kirigami' package is configured, delegate to `kirigami-open-fold'."
   (when (and (require 'kirigami nil t)
              (fboundp 'kirigami-open-fold))
-    (kirigami-open-fold)))
+    (ignore-errors
+      (kirigami-open-fold))))
 
 (add-hook 'replace-update-post-hook #'my-open-fold-at-point)
 ```
