@@ -146,6 +146,26 @@ To configure `(wizard-grep)` to use ripgrep, add the following snippet to your i
 (setq grep-template (concat grep-command " <R> <F>"))
 ```
 
+### How can I open folds when replacing symbols?
+
+When using `wizard-replace-symbol-at-point`, replacements are performed interactively, allowing you to review each occurrence before replacing it. If an occurrence is inside a folded section, you can configure Emacs to automatically open the fold after each replacement update. This makes the surrounding code visible so you can inspect whether the replacement makes sense.
+
+Add the following to your Emacs configuration. When the [kirigami](https://github.com/jamescherti/kirigami.el) package is installed, it uses `kirigami-open-fold` to open the fold at point and then recenters the window.
+
+```elisp
+(defun my-open-fold-and-recenter-at-point ()
+  "Open the fold at point and recenter.
+When the `kirigami' package is configured, delegate to `kirigami-open-fold'."
+  (when (and (require 'kirigami nil t)
+             (fboundp 'kirigami-open-fold))
+    (kirigami-open-fold)
+    (recenter)))
+
+(add-hook 'replace-update-post-hook #'my-open-fold-and-recenter-at-point)
+```
+
+The function above does not require Kirigami. (Without it, folded sections remain closed during replacements.)
+
 ## Author and License
 
 The `wizard` Emacs package has been written by [James Cherti](https://www.jamescherti.com/) and is distributed under terms of the GNU General Public License version 3, or, at your choice, any later version.
